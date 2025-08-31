@@ -1,4 +1,6 @@
 INSERT INTO tb_departamento (nome) VALUES ('Administrativo');
+INSERT INTO tb_departamento (nome) VALUES ('Administrativo Financeiro');
+INSERT INTO tb_departamento (nome) VALUES ('Administrativo Compras');
 INSERT INTO tb_departamento (nome) VALUES ('Tecnologia da Informação');
 INSERT INTO tb_departamento (nome) VALUES ('Produção');
 INSERT INTO tb_departamento (nome) VALUES ('Comunicação');

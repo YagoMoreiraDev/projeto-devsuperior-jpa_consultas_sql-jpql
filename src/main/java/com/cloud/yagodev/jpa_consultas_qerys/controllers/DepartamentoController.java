@@ -4,10 +4,7 @@ import com.cloud.yagodev.jpa_consultas_qerys.domain.dtos.DepartamentoDTO.Departa
 import com.cloud.yagodev.jpa_consultas_qerys.domain.dtos.PessoaDTO.PessoaDTOMinimo;
 import com.cloud.yagodev.jpa_consultas_qerys.services.DepartamentoService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -31,5 +28,11 @@ public class DepartamentoController {
     public ResponseEntity<List<PessoaDTOMinimo>> buscarEmpregadosPorDepart(@PathVariable Long id) {
         List<PessoaDTOMinimo> list = departamentoService.listarPorIDDepartamento(id);
         return ResponseEntity.ok(list);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<DepartamentoDTO>> buscarPorNome(@RequestParam(name = "nome", defaultValue = "") String nome) {
+        List<DepartamentoDTO> dto = departamentoService.buscarDepartamentoPorNome(nome);
+        return ResponseEntity.ok(dto);
     }
 }

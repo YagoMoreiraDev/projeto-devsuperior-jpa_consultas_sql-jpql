@@ -30,4 +30,10 @@ public class DepartamentoService {
         List<Pessoa> list = depto.getPessoaList();
         return list.stream().map(item -> new PessoaDTOMinimo(item)).toList();
     }
+
+    @Transactional(readOnly = true)
+    public List<DepartamentoDTO> buscarDepartamentoPorNome(String nome) {
+        List<Departamento> depto = departamentoRepository.findByNomeIgnoreCase(nome);
+        return depto.stream().map(item -> new DepartamentoDTO(item)).toList();
+    }
 }
