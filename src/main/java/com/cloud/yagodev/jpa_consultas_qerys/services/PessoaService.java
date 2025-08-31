@@ -2,14 +2,17 @@ package com.cloud.yagodev.jpa_consultas_qerys.services;
 
 import com.cloud.yagodev.jpa_consultas_qerys.domain.dtos.PessoaDTO.PessoaDTOForma_1;
 import com.cloud.yagodev.jpa_consultas_qerys.domain.dtos.PessoaDTO.PessoaDTOForma_2;
+import com.cloud.yagodev.jpa_consultas_qerys.domain.dtos.PessoaDTO.PessoaDTOMinimo;
 import com.cloud.yagodev.jpa_consultas_qerys.domain.entities.Departamento;
 import com.cloud.yagodev.jpa_consultas_qerys.domain.entities.Pessoa;
 import com.cloud.yagodev.jpa_consultas_qerys.repositories.DepartamentoRepository;
 import com.cloud.yagodev.jpa_consultas_qerys.repositories.PessoaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PessoaService {
@@ -73,4 +76,19 @@ public class PessoaService {
         List<Pessoa> pessoaList = pessoaRepository.findAll();
         return pessoaList.stream().map(item -> new PessoaDTOForma_1(item)).toList();
     }
+
+    //Aqui exibe a Pessoa com o departamento, informaçoes completas
+    @Transactional(readOnly = true)
+    public PessoaDTOForma_1 buscarPorId(Long id) {
+        Optional<Pessoa> result = pessoaRepository.findById(id);
+        return new PessoaDTOForma_1(result.get());
+    }
+
+    //Aqui exibi somente informaçoes da Pessoa, mas a busca da JPA continua sendo completa
+    @Transactional(readOnly = true)
+    public PessoaDTOMinimo buscarPorIdMinimo(Long id) {
+        Optional<Pessoa> result = pessoaRepository.findById(id);
+        return new PessoaDTOMinimo(result.get());
+    }
+
 }
