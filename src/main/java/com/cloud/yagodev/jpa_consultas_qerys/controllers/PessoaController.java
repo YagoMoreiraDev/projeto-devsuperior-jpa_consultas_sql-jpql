@@ -1,6 +1,7 @@
 package com.cloud.yagodev.jpa_consultas_qerys.controllers;
 
 import com.cloud.yagodev.jpa_consultas_qerys.domain.dtos.PessoaDTO.PessoaDTOForma_1;
+import com.cloud.yagodev.jpa_consultas_qerys.domain.dtos.PessoaDTO.PessoaDTOForma_2;
 import com.cloud.yagodev.jpa_consultas_qerys.domain.entities.Pessoa;
 import com.cloud.yagodev.jpa_consultas_qerys.services.PessoaService;
 import org.springframework.http.ResponseEntity;
@@ -33,6 +34,21 @@ public class PessoaController {
         return ResponseEntity
                 .created(uri)
                 .body(pessoaDTOForma1);
+    }
+
+    @PostMapping("/forma2")
+    public ResponseEntity<PessoaDTOForma_2> inserir(@RequestBody PessoaDTOForma_2 pessoaDTOForma2) {
+        pessoaDTOForma2 = pessoaService.inserirNovaPessoa(pessoaDTOForma2);
+
+        URI uri = ServletUriComponentsBuilder
+                .fromCurrentRequestUri()
+                .path("/{id}")
+                .buildAndExpand(pessoaDTOForma2.getId())
+                .toUri();
+
+        return ResponseEntity
+                .created(uri)
+                .body(pessoaDTOForma2);
     }
 
     @GetMapping
